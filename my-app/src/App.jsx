@@ -573,7 +573,7 @@ function Write({ setPage, setReceivedLetter }) {
   return (
     <div>
       <h2 className="sec-title">Compose</h2>
-      <p className="sec-sub">Say what you've held too long. No names. No trace.</p>
+      <p className="sec-sub">Send & Receive a Letter</p>
       {error && <Alert type="err">{error}</Alert>}
 
       <div className="card">
@@ -601,7 +601,7 @@ function Write({ setPage, setReceivedLetter }) {
         {/* BODY */}
         <div className="c-body">
           <textarea className="c-textarea"
-            placeholder={"Dear stranger,\n\nI've been meaning to say this for a long time…"}
+            placeholder={"Dear stranger,\n\nI've been meaning to say hello..."}
             value={text} onChange={e=>setText(e.target.value)} />
         </div>
 
@@ -615,7 +615,7 @@ function Write({ setPage, setReceivedLetter }) {
         <div className="filter-title">I want to receive a letter tagged as…</div>
         <div className="filter-tags">
           <button className={`tag${receiveCat==="any"?" sel":""}`} onClick={()=>setReceiveCat("any")} type="button">
-            🎲 Any
+            Any
           </button>
           {CATEGORIES.map(c=>(
             <Tag key={c.id} cat={c} selected={receiveCat===c.id} onClick={()=>setReceiveCat(c.id)} />
@@ -628,7 +628,7 @@ function Write({ setPage, setReceivedLetter }) {
         <button className="btn btn-p btn-full" onClick={handleSubmit} disabled={words>200}>
           Send & Receive a Letter
         </button>
-        <p className="note">Your letter is received anonymously. The archive is curated — what you get back is real.</p>
+        <p className="note">Your letter is received anonymously. The archive is curated, what you get back is real.</p>
       </div>
     </div>
   );
