@@ -4,14 +4,14 @@ import { useState, useEffect } from "react";
 // CATEGORIES — add / rename / remove freely
 // ============================================================
 const CATEGORIES = [
-  { id: "confession",  label: "Confession",  emoji: "🕯️" },
-  { id: "gratitude",   label: "Gratitude",   emoji: "🌿" },
-  { id: "heartbreak",  label: "Heartbreak",  emoji: "💔" },
-  { id: "advice",      label: "Advice",      emoji: "🧭" },
-  { id: "anger",       label: "Anger",       emoji: "🔥" },
-  { id: "hope",        label: "Hope",        emoji: "✨" },
-  { id: "apology",     label: "Apology",     emoji: "🤍" },
-  { id: "unsent",      label: "Unsent",      emoji: "📭" },
+  { id: "confession",  label: "Confession",
+  { id: "gratitude",   label: "Gratitude"},
+  { id: "heartbreak",  label: "Heartbreak"},
+  { id: "advice",      label: "Advice"},
+  { id: "anger",       label: "Anger"},
+  { id: "hope",        label: "Hope"},
+  { id: "apology",     label: "Apology"},
+  { id: "unsent",      label: "Unsent"},
 ];
 
 // ============================================================
