@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 // CATEGORIES — add / rename / remove freely
 // ============================================================
 const CATEGORIES = [
-  { id: "confession",  label: "Confession",
+  { id: "confession",  label: "Confession"},
   { id: "gratitude",   label: "Gratitude"},
   { id: "heartbreak",  label: "Heartbreak"},
   { id: "advice",      label: "Advice"},
