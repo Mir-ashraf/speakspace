@@ -1,21 +1,24 @@
 import { useState, useEffect } from "react";
 
-
-// CATEGORIES 
-
+// ============================================================
+// CATEGORIES — add / rename / remove freely
+// ============================================================
 const CATEGORIES = [
-  { id: "confession",  label: "Confession"},
-  { id: "gratitude",   label: "Gratitude"},
-  { id: "heartbreak",  label: "Heartbreak"},
-  { id: "advice",      label: "Advice"  },
-  { id: "anger",       label: "Anger" },
-  { id: "hope",        label: "Hope"   },
-  { id: "apology",     label: "Apology" },
-  { id: "unsent",      label: "Unsent" },
+  { id: "confession",  label: "Confession",  emoji: "🕯️" },
+  { id: "gratitude",   label: "Gratitude",   emoji: "🌿" },
+  { id: "heartbreak",  label: "Heartbreak",  emoji: "💔" },
+  { id: "advice",      label: "Advice",      emoji: "🧭" },
+  { id: "anger",       label: "Anger",       emoji: "🔥" },
+  { id: "hope",        label: "Hope",        emoji: "✨" },
+  { id: "apology",     label: "Apology",     emoji: "🤍" },
+  { id: "unsent",      label: "Unsent",      emoji: "📭" },
 ];
 
-// PREMADE LETTERS 
-
+// ============================================================
+// PREMADE LETTERS — edit these, add as many as you want.
+// Each needs: id, category (must match a CATEGORIES id),
+//             subject, and text (≤200 words).
+// ============================================================
 const PREMADE_LETTERS = [
   {
     id: "pl_001",
@@ -307,6 +310,21 @@ function saveReport(letterId, reason, comment) {
 }
 
 // ============================================================
+// COUNTER — seed + per-browser increment
+// ============================================================
+const SEED = 2847; // change this to any starting number you want
+
+function getCount() {
+  const stored = parseInt(localStorage.getItem("als:count") || "0");
+  return SEED + stored;
+}
+
+function incrementCount() {
+  const stored = parseInt(localStorage.getItem("als:count") || "0");
+  localStorage.setItem("als:count", stored + 1);
+}
+
+// ============================================================
 // CORE LOGIC — pick a random unseen letter matching category
 // ============================================================
 function pickLetter(wantCategory) {
@@ -343,7 +361,7 @@ const STYLE = `
     --fd:'Playfair Display',Georgia,serif; --fb:'Crimson Pro',Georgia,serif;
   }
   body { background:var(--bg); color:var(--text); font-family:var(--fb); font-size:18px; line-height:1.7; min-height:100vh; }
-  .app { max-width:900px; margin:0 auto; padding:36px 48px 80px; }
+  .app { max-width:740px; margin:0 auto; padding:36px 24px 80px; }
 
   /* NAV */
   .nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:26px; border-bottom:1px solid var(--border); margin-bottom:50px; }
@@ -474,12 +492,33 @@ function Nav({ setPage }) {
 // HOME
 // ============================================================
 function Home({ setPage }) {
+  const [count, setCount] = useState(getCount());
+
   return (
     <div>
       <div className="hero">
         <p className="hero-tag">Anonymous · Honest · Human</p>
         <h1>Words you've never<br /><em>dared to send</em></h1>
         <p>Write an anonymous letter from the heart. Choose a category. Receive one back from the archive.</p>
+
+        {/* COUNTER */}
+        <div style={{
+          display:"inline-flex", alignItems:"center", gap:40,
+          border:"1px solid var(--border)", padding:"16px 40px",
+          marginBottom:28, background:"var(--surface)", position:"relative"
+        }}>
+          <div style={{position:"absolute",top:-1,left:24,width:40,height:2,background:"var(--accent)"}} />
+          <div style={{textAlign:"center"}}>
+            <div style={{fontFamily:"var(--fd)",fontSize:"2rem",color:"var(--accent)",lineHeight:1,letterSpacing:".02em"}}>
+              {count.toLocaleString()}
+            </div>
+            <div style={{fontSize:".7rem",letterSpacing:".22em",textTransform:"uppercase",color:"var(--muted)",marginTop:5}}>
+              letters exchanged
+            </div>
+          </div>
+        </div>
+        <br />
+
         <button className="btn btn-p" onClick={()=>setPage("write")}>Write a Letter →</button>
       </div>
 
@@ -506,8 +545,9 @@ function Home({ setPage }) {
   );
 }
 
+// ============================================================
 // WRITE
-
+// ============================================================
 function Write({ setPage, setReceivedLetter }) {
   const [subject, setSubject]       = useState("");
   const [text, setText]             = useState("");
@@ -524,7 +564,7 @@ function Write({ setPage, setReceivedLetter }) {
     if (!text.trim())    return setError("Please write something.");
     if (words > 200)     return setError("Please keep your letter under 200 words.");
     setError("");
-    // User's letter is accepted (in a real backend you'd save it — here it's acknowledged)
+    incrementCount();
     const letter = pickLetter(receiveCat);
     setReceivedLetter(letter);
     setPage("read");
@@ -666,8 +706,9 @@ function Read({ letter, setPage }) {
   );
 }
 
-
+// ============================================================
 // ROOT
+// ============================================================
 export default function App() {
   const [page, setPage]                     = useState("home");
   const [receivedLetter, setReceivedLetter] = useState(null);
