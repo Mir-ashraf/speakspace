@@ -343,7 +343,7 @@ const STYLE = `
     --fd:'Playfair Display',Georgia,serif; --fb:'Crimson Pro',Georgia,serif;
   }
   body { background:var(--bg); color:var(--text); font-family:var(--fb); font-size:18px; line-height:1.7; min-height:100vh; }
-  .app { max-width:740px; margin:0 auto; padding:36px 24px 80px; }
+  .app { max-width:900px; margin:0 auto; padding:36px 48px 80px; }
 
   /* NAV */
   .nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:26px; border-bottom:1px solid var(--border); margin-bottom:50px; }
@@ -506,9 +506,8 @@ function Home({ setPage }) {
   );
 }
 
-// ============================================================
 // WRITE
-// ============================================================
+
 function Write({ setPage, setReceivedLetter }) {
   const [subject, setSubject]       = useState("");
   const [text, setText]             = useState("");
@@ -667,9 +666,8 @@ function Read({ letter, setPage }) {
   );
 }
 
-// ============================================================
+
 // ROOT
-// ============================================================
 export default function App() {
   const [page, setPage]                     = useState("home");
   const [receivedLetter, setReceivedLetter] = useState(null);
