@@ -497,9 +497,9 @@ function Home({ setPage }) {
   return (
     <div>
       <div className="hero">
-        <p className="hero-tag">Anonymous · Honest · Human</p>
-        <h1>Words you've never<br /><em>dared to send</em></h1>
-        <p>Write an anonymous letter from the heart. Choose a category. Receive one back from the archive.</p>
+        <p className="hero-tag">Anonymous</p>
+        <h1>Anonymous<br /><em>Letters</em></h1>
+        <p>Write an anonymous letter from the soul. Choose a category. Receive one back from the archive.</p>
 
         {/* COUNTER */}
         <div style={{
