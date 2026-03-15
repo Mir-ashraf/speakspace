@@ -10,12 +10,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // CATEGORIES
 const CATEGORIES = [
   { id: "confession",  label: "Confession", },
-  { id: "gratitude",   label: "Gratitude",},
-  { id: "heartbreak",  label: "Heartbreak",},
-  { id: "advice",      label: "Advice",  },
-  { id: "anger",       label: "Anger",   },
-  { id: "hope",        label: "Hope",  },
-  { id: "apology",     label: "Apology",  },
+  { id: "gratitude",   label: "Gratitude",  },
+  { id: "heartbreak",  label: "Heartbreak",  },
+  { id: "advice",      label: "Advice", },
+  { id: "anger",       label: "Anger",  },
+  { id: "hope",        label: "Hope", },
+  { id: "apology",     label: "Apology", },
   { id: "unsent",      label: "Unsent",  },
 ];
 
@@ -44,9 +44,7 @@ function wordCount(t) {
   return t.trim() === "" ? 0 : t.trim().split(/\s+/).length;
 }
 
-// Submit a letter and get one back
 async function submitAndReceive(userId, subject, text, category, wantCategory) {
-  // 1. Save the submitted letter
   const { data: newLetter, error: insertError } = await supabase
     .from("letters")
     .insert({ subject, text, category, word_count: wordCount(text) })
@@ -55,23 +53,20 @@ async function submitAndReceive(userId, subject, text, category, wantCategory) {
 
   if (insertError) return { error: insertError.message };
 
-  // 2. Get all letter IDs this user has already received
   const { data: seen } = await supabase
     .from("deliveries")
     .select("letter_id")
     .eq("user_id", userId);
 
   const seenIds = (seen || []).map(d => d.letter_id);
-  // Also exclude the letter they just submitted
   seenIds.push(newLetter.id);
 
-  // 3. Query for eligible letters
   let query = supabase
     .from("letters")
     .select("*")
     .not("id", "in", `(${seenIds.join(",")})`)
 
-  // Try preferred category first
+
   if (wantCategory && wantCategory !== "any") {
     query = query.eq("category", wantCategory);
   }
@@ -80,7 +75,6 @@ async function submitAndReceive(userId, subject, text, category, wantCategory) {
 
   let eligible = pool || [];
 
-  // Fallback: if preferred category returned nothing, get any unseen letter
   if (eligible.length === 0 && wantCategory !== "any") {
     const { data: fallback } = await supabase
       .from("letters")
@@ -89,7 +83,6 @@ async function submitAndReceive(userId, subject, text, category, wantCategory) {
     eligible = fallback || [];
   }
 
-  // If still nothing (user has seen everything), allow repeats
   if (eligible.length === 0) {
     const { data: any } = await supabase
       .from("letters")
@@ -102,10 +95,8 @@ async function submitAndReceive(userId, subject, text, category, wantCategory) {
     return { submitted: newLetter, received: null };
   }
 
-  // 4. Pick a random letter from eligible pool
   const received = eligible[Math.floor(Math.random() * eligible.length)];
 
-  // 5. Record the delivery so they don't get it again
   await supabase
     .from("deliveries")
     .insert({ user_id: userId, letter_id: received.id });
@@ -388,7 +379,6 @@ function Write({ setPage, setReceivedLetter }) {
   );
 }
 
-// 
 // READ
 // 
 function ReportModal({ onClose, onSubmit }) {
@@ -477,9 +467,7 @@ function Read({ letter, setPage }) {
   );
 }
 
-// 
 // ROOT
-// 
 export default function App() {
   const [page, setPage]                     = useState("home");
   const [receivedLetter, setReceivedLetter] = useState(null);
