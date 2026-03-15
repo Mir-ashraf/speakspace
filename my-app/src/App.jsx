@@ -1,16 +1,13 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@supabase/supabase-js";
 
-// ============================================================
 // SUPABASE CLIENT
-// ============================================================
 const SUPABASE_URL = "https://ncdeszxpzxhgatvukmst.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jZGVzenhwenhoZ2F0dnVrbXN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NjY0NzUsImV4cCI6MjA4OTE0MjQ3NX0.kDiCEn-PbmuR1di2yQQRtwGhZreuEwGzmoTn30WdyCM";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// ============================================================
+// 
 // CATEGORIES
-// ============================================================
 const CATEGORIES = [
   { id: "confession",  label: "Confession",  emoji: "🕯️" },
   { id: "gratitude",   label: "Gratitude",   emoji: "🌿" },
@@ -22,9 +19,7 @@ const CATEGORIES = [
   { id: "unsent",      label: "Unsent",      emoji: "📭" },
 ];
 
-// ============================================================
 // USER ID — persisted in localStorage, no login needed
-// ============================================================
 function getUserId() {
   let id = localStorage.getItem("als:uid");
   if (!id) {
@@ -34,9 +29,7 @@ function getUserId() {
   return id;
 }
 
-// ============================================================
 // COUNTER
-// ============================================================
 const SEED = 100;
 function getCount() {
   return SEED + parseInt(localStorage.getItem("als:count") || "0");
@@ -46,9 +39,7 @@ function incrementCount() {
   localStorage.setItem("als:count", n + 1);
 }
 
-// ============================================================
 // SUPABASE HELPERS
-// ============================================================
 function wordCount(t) {
   return t.trim() === "" ? 0 : t.trim().split(/\s+/).length;
 }
@@ -131,9 +122,8 @@ async function submitReport(userId, letterId, reason, comment) {
   return { success: true };
 }
 
-// ============================================================
 // STYLES
-// ============================================================
+
 const STYLE = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -232,9 +222,7 @@ const STYLE = `
   }
 `;
 
-// ============================================================
 // SMALL COMPONENTS
-// ============================================================
 function Alert({ type, children }) {
   const cls = { err:"a-err", ok:"a-ok", inf:"a-inf" }[type] || "a-inf";
   return <div className={`alert ${cls}`}>{children}</div>;
@@ -259,9 +247,8 @@ function Nav({ setPage }) {
   );
 }
 
-// ============================================================
+
 // HOME
-// ============================================================
 function Home({ setPage }) {
   const [count, setCount] = useState(getCount());
 
@@ -315,9 +302,7 @@ function Home({ setPage }) {
   );
 }
 
-// ============================================================
 // WRITE
-// ============================================================
 function Write({ setPage, setReceivedLetter }) {
   const [subject, setSubject]       = useState("");
   const [text, setText]             = useState("");
@@ -403,9 +388,9 @@ function Write({ setPage, setReceivedLetter }) {
   );
 }
 
-// ============================================================
+// 
 // READ
-// ============================================================
+// 
 function ReportModal({ onClose, onSubmit }) {
   const [reason, setReason] = useState("inappropriate");
   const [comment, setComment] = useState("");
@@ -492,9 +477,9 @@ function Read({ letter, setPage }) {
   );
 }
 
-// ============================================================
+// 
 // ROOT
-// ============================================================
+// 
 export default function App() {
   const [page, setPage]                     = useState("home");
   const [receivedLetter, setReceivedLetter] = useState(null);
